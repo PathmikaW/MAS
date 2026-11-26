@@ -70,6 +70,12 @@ The **Coordinator** does the message agent duties from the lectures:
 
 Agents are kept small and separate from the ontology.
 
+The ontology is drawn below as a network. Each node is an entity with its attributes, and each
+link is a relation between entities. Blue nodes belong to the common ontology; orange nodes are
+agents, each holding its personal ontology.
+
+![Ontology](figures/ontology.png)
+
 ### 3.3 One market day
 The Environment agent broadcasts the phases of each day. In each phase the agents act on their own:
 
