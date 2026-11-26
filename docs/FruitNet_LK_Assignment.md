@@ -3,7 +3,7 @@
 
 **IT6415 – Software Agents and Swarm Intelligence** | MSc in Artificial Intelligence (B18)
 
-Name: ______________________  Index No: ______________________
+**Name:** Weerarathna T.M.P.  |  **Index No:** 258843A
 
 ---
 
