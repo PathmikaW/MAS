@@ -130,10 +130,8 @@ def negotiations(rec, path, title, limit=3):
     convs = defaultdict(list)
     for n in rec.negotiations:
         convs[n["conversation"]].append(n)
-    chosen = [c for c, steps in convs.items()
-              if any(s["action"] == "agreed" and (s["round"] or 0) >= 2 for s in steps)][:limit]
-    if not chosen:
-        chosen = list(convs)[:limit]
+    # show the negotiations with the most offers and counter-offers (longest first)
+    chosen = sorted(convs, key=lambda c: (-len(convs[c]), c))[:limit]
     fig, axes = plt.subplots(1, len(chosen), figsize=(4.2 * len(chosen), 4), squeeze=False)
     for ax, conv in zip(axes[0], chosen):
         steps = convs[conv]
