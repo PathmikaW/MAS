@@ -137,7 +137,7 @@ class SimContext:
 
 # ---------------------------------------------------------------- running
 async def run_simulation(label="run", days=10, seed=7, coordination=True, events=None,
-                         actions=None, phase_time=0.12, show=None, echo=True, print_days=True,
+                         actions=None, phase_time=0.2, show=None, echo=True, print_days=True,
                          exclude=()):
     space = MessageSpace(label, show=show, echo=echo)
     ctx = SimContext(label, seed, coordination, phase_time, space, actions or {})

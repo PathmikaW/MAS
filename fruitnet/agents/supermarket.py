@@ -138,7 +138,7 @@ class Supermarket(FruitAgent):
             rnd = content["round"] + 1
             if content["price"] <= self.offer(n["fruit"], min(rnd, NEGOTIATION_ROUNDS)):
                 self.ctx.rec.negotiation(self.day, conversation, self.label, "buyer",
-                                         rnd, content["price"], "agreed")
+                                         content["round"], content["price"], "agreed")
                 await self.accept(sender, n["fruit"], n["kg"], content["price"], cnp_conversation)
             elif rnd > NEGOTIATION_ROUNDS:
                 self.ctx.rec.negotiation(self.day, conversation, self.label, "buyer",

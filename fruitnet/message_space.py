@@ -54,7 +54,7 @@ class MessageSpace:
             "mode": "blackboard" if protocol == "blackboard" else
                     "broadcast" if broadcast else "peer-to-peer",
             "conversation": conversation,
-            "content": content,
+            "content": json.loads(json.dumps(content)),   # snapshot at send time
         }
         self.records.append(rec)
         if self.echo and self.show is not None and self.show(rec):
