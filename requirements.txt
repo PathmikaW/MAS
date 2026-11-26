@@ -1,3 +1,4 @@
 spade==4.1.4
 greenlet
 matplotlib
+python-docx  # only needed to rebuild docs/FruitNet_LK_Assignment.docx
