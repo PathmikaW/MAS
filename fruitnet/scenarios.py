@@ -283,7 +283,7 @@ async def governance():
         return [sum(v for k, v in rec.daily[dd].items() if k.startswith("unmet:") and k.endswith("mango"))
                 for dd in days]
     explain([
-        "Day 3: Trader-Pettah registers and outbids supermarkets to buy ~1,200 kg mango/day",
+        "Day 3: Trader-Pettah registers and outbids supermarkets, trying to buy 1,200 kg of mango a day",
         "Coordinator monitors deal reports -> first a WARNING, then SUSPENSION: removed from DF "
         "and farmers are told (broadcast) not to trade with it",
         "Mango shortage at supermarkets disappears after the suspension",
