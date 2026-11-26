@@ -1,6 +1,6 @@
 """Runs one FruitNet market simulation on the SPADE agent platform.
 
-The SPADE XMPP server is the agent platform (slide 77): it gives every agent a
+The SPADE XMPP server is the agent platform: it gives every agent a
 name (JID), a location on the network and the communication service.
 """
 

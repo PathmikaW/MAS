@@ -1,6 +1,6 @@
 """Base class shared by all FruitNet agents.
 
-Agent characteristics from the lecture (slide 35) are visible here:
+Agent characteristics visible here:
   * Situatedness  - every agent has a location in Sri Lanka
   * Works for a master - each agent acts for one business (farmer, supermarket ...)
   * Autonomy      - agents react to messages on their own (activate, execute, terminate)

@@ -1,5 +1,5 @@
-"""Demonstration scenarios. Each scenario demonstrates named MAS features from
-the lecture and saves its evidence (charts + message space) in output/<name>/.
+"""Demonstration scenarios. Each scenario demonstrates named MAS features
+and saves its evidence (charts + message space) in output/<name>/.
 """
 
 import os
@@ -49,7 +49,7 @@ def totals(rec):
 async def communication():
     """Communication (FIPA-ACL), Contract-Net, sub-contracting, negotiation."""
     heading("SCENARIO 1 - COMMUNICATION, CONTRACT-NET COORDINATION AND NEGOTIATION\n"
-            "Slides 83-88 (FIPA-ACL), 120-121 (communication modes), 130 (contracting), 131 (negotiation)")
+            "FIPA-ACL messages, communication modes, contracting and negotiation")
     print("Message Space for Day 1 - all messages to/from Supermarket-Colombo, plus broadcasts "
           "and blackboard posts\n(=>> means one message addressed to many agents)\n")
     focus = "Supermarket-Colombo"
@@ -73,11 +73,11 @@ async def communication():
     explain([
         f"{len(ctx.space.records)} ACL messages in 3 days. Performatives used: {', '.join(sorted(perfs))}",
         f"Communication modes: peer-to-peer {modes['peer-to-peer']}, broadcast {modes['broadcast']}, "
-        f"blackboard {modes['blackboard']} (slide 121)",
-        "Contract-Net (slide 130): supermarket = manager advertises the job (cfp) -> farmers bid "
+        f"blackboard {modes['blackboard']}",
+        "Contract-Net: supermarket = manager advertises the job (cfp) -> farmers bid "
         "(propose/refuse) -> manager selects (accept/reject-proposal) -> contractor confirms (inform)",
         "A farmer who wins a contract SUB-CONTRACTS the transport to lorries with a 2nd Contract-Net",
-        f"Negotiation (slide 131): {sum(1 for n in negs if n['action'] == 'agreed')} agreed, "
+        f"Negotiation: {sum(1 for n in negs if n['action'] == 'agreed')} agreed, "
         f"{sum(1 for n in negs if n['action'] == 'failed')} failed - both sides relax constraints each round",
     ])
     return saved([
@@ -92,8 +92,8 @@ async def communication():
 # ======================================================================= 2
 async def coordination():
     """Organisational coordination: with vs without the Coordinator."""
-    heading("SCENARIO 2 - COORDINATION: WITH vs WITHOUT THE COORDINATOR ('morning party', slide 126)\n"
-            "Slides 126-129: prevent chaos, satisfy global constraints, organisational coordination")
+    heading("SCENARIO 2 - COORDINATION: WITH vs WITHOUT THE COORDINATOR ('morning party')\n"
+            "Prevent chaos, satisfy global constraints, organisational coordination")
     print(f"\n{BOLD}Run A - WITHOUT coordination{RESET}: every farmer selfishly harvests the crop "
           "with the best market price")
     a = await run_simulation("without", days=10, seed=SEED, coordination=False)
@@ -108,7 +108,7 @@ async def coordination():
         "Without coordination farmers chase the best price: too much mango (price falls, fruit "
         "spoils) and at first nobody brings bananas - chaos and waste of resources",
         "With coordination global constraints are satisfied: every fruit is available and nothing "
-        "is wasted - the same agents achieve more as a team ((1+1)>2, slide 12)",
+        "is wasted - the same agents achieve more as a team ((1+1)>2)",
     ])
     d = outdir("coordination")
     return saved([charts.compare_runs({"Without coordination": a.rec, "With coordination": b.rec},
@@ -119,8 +119,8 @@ async def coordination():
 # ======================================================================= 3
 async def butterfly():
     """Butterfly effect: tiny disturbance in one place, large change far away."""
-    heading("SCENARIO 3 - BUTTERFLY EFFECT (slides 14, 132)\n"
-            "'A small disturbance in one location may cause large changes at a remote location'")
+    heading("SCENARIO 3 - BUTTERFLY EFFECT\n"
+            "A small disturbance in one location can cause large changes at a remote location")
     rain = {"event": "rain", "location": "Embilipitiya", "harvest_factor": 0.95}
     print("Two runs with the SAME random seed. The only difference: in Run B a light rain at "
           "Embilipitiya on Day 2\nreduces that farm's harvest by 5% for ONE day.\n")
@@ -170,8 +170,8 @@ async def butterfly():
 # ======================================================================= 4
 async def emergence():
     """Emergent properties: market price and supplier network."""
-    heading("SCENARIO 4 - EMERGENT PROPERTIES & SELF-ORGANISATION (slides 14, 20, 104)\n"
-            "'Global properties emerge from the interaction of components and are not present in any of them'")
+    heading("SCENARIO 4 - EMERGENT PROPERTIES & SELF-ORGANISATION\n"
+            "Global properties emerge from the interaction of the agents; no single agent has them")
     ctx = await run_simulation("emergence", days=15, seed=SEED)
     d = outdir("emergence")
     partners = Counter()
@@ -197,7 +197,7 @@ async def emergence():
 # ======================================================================= 5
 async def resilience():
     """Robustness / resilience: a lorry breaks down, a farmer leaves."""
-    heading("SCENARIO 5 - SELF-ORGANISATION, RESILIENCE, ROBUSTNESS (slides 12, 15, 100-102)\n"
+    heading("SCENARIO 5 - SELF-ORGANISATION, RESILIENCE, ROBUSTNESS\n"
             "Complex (not complicated): remove parts and the system still works; no single point of failure")
     actions = {4: [("break", "Lorry-Dambulla")], 7: [("leave", "Farmer-Anuradhapura")]}
     watched = []
@@ -224,7 +224,7 @@ async def resilience():
         "go to 4 farmers instead of 5, and supermarkets stop sending it cfps",
         f"Customer demand met: normal run {100 * (1 - ub / wb):.1f}%, with failures "
         f"{100 * (1 - uf / wf):.1f}% - the system keeps working (complex, not complicated: "
-        "'remove one kidney, a human can still live')",
+        "parts were removed but the market still works)",
     ])
     d = outdir("resilience")
     marks = [(4, "lorry breaks"), (7, "farmer leaves")]
@@ -240,7 +240,7 @@ async def resilience():
 # ======================================================================= 6
 async def extensibility():
     """Extensibility + authentication: agents join at run time."""
-    heading("SCENARIO 6 - EXTENSIBILITY & AUTHENTICATION (slides 102, 108-110)\n"
+    heading("SCENARIO 6 - EXTENSIBILITY & AUTHENTICATION\n"
             "Loosely coupled agents: adding agents at run time is flexible; the message agent "
             "authenticates who may join")
     actions = {3: [("join-unknown",)], 4: [("join-supermarket",)]}
@@ -270,7 +270,7 @@ async def extensibility():
 # ======================================================================= 7
 async def governance():
     """Coordinator suspends an unethical (hoarding) agent."""
-    heading("SCENARIO 7 - COORDINATOR CONTROL: SUSPENDING AN UNETHICAL AGENT (slides 108-110)\n"
+    heading("SCENARIO 7 - COORDINATOR CONTROL: SUSPENDING AN UNETHICAL AGENT\n"
             f"Market rule in the common ontology: no buyer may buy more than {MAX_DAILY_PURCHASE_KG} kg "
             "of one fruit per day")
     actions = {3: [("join-trader",)]}

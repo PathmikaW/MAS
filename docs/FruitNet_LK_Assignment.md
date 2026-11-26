@@ -23,10 +23,10 @@ The aim of the system is to **demonstrate the features of a Multi-Agent System**
 
 ## 2. Selected framework: SPADE
 
-**SPADE** (Smart Python Agent Development Environment, version 4.1) is one of the agent frameworks
-discussed in the lectures, and it is used together with FIPA standards.
+**SPADE** (Smart Python Agent Development Environment, version 4.1) is an open-source agent framework
+that supports the FIPA standards.
 
-| Lecture concept | How SPADE provides it |
+| MAS concept | How SPADE provides it |
 |---|---|
 | Agent platform: naming, location, communication services | An XMPP server. Every agent has a unique name (e.g. `farmer-dambulla@localhost`) |
 | Agent = architecture + program | `Agent` class + **behaviours** (`CyclicBehaviour`, `OneShotBehaviour`) |
@@ -34,8 +34,8 @@ discussed in the lectures, and it is used together with FIPA standards.
 | Autonomy: activate, execute, terminate | Agents start, run their behaviours on their own and can be stopped at any time |
 
 SPADE does **not** provide a Directory Facilitator, a blackboard, the Contract-Net Protocol or
-negotiation. I implemented these myself on top of SPADE messages, following the FIPA ideas from
-the lectures.
+negotiation. I implemented these myself on top of SPADE messages, following the FIPA
+specifications.
 
 ## 3. System design
 
@@ -54,7 +54,7 @@ architecture: decentralised trading, with coordinator oversight.
 | Coordinator | 1 | **Message agent** | Model-based | DF, blackboard, rules |
 | Environment | 1 | Market-day clock, weather and fuel news | **Simple reflex** (if event then broadcast) | event schedule |
 
-The **Coordinator** does the message agent duties from the lectures:
+The **Coordinator** carries out the duties of the message agent:
 - initialise agents and manage their profiles: registration and a **Directory Facilitator (DF)**,
   i.e. yellow pages;
 - **authenticate** agents that want to join (registration token);
@@ -145,7 +145,7 @@ as a team: **(1+1) > 2**.
 ![Coordination](figures/coordination.png)
 
 ### Feature 5 – Butterfly effect
-*"A small disturbance in one location may cause large changes at a remote location."*
+A small disturbance in one location can cause large changes at a remote location.
 
 Two 15-day runs are identical except for one thing: in Run B, light rain at **Embilipitiya** on
 Day 2 reduces that farm's harvest by 5% for one day. That is only **18 kg** of fruit.
@@ -204,7 +204,7 @@ The mango shortage at the supermarkets disappears.
 
 ## 5. Summary
 
-| MAS feature (lecture term) | Shown in |
+| MAS feature | Shown in |
 |---|---|
 | Communication: FIPA-ACL, speech acts, peer-to-peer / broadcast / blackboard | Feature 1 |
 | Coordination: contracting (Contract-Net), sub-contracting | Feature 2 |

@@ -1,4 +1,4 @@
-"""Environment agent: a SIMPLE REFLEX agent (slide 70).
+"""Environment agent: a SIMPLE REFLEX agent.
 
 It represents the environment the other agents are situated in:
   * time  - it broadcasts the phases of each market day

@@ -28,12 +28,12 @@ Sri Lanka:
 - **SPADE** is a Python framework for agents. Each agent is a Python object with **behaviours**: the
   code it runs on its own.
 - Agents connect to an **XMPP server**, the agent platform. The server gives each agent a unique
-  name such as `farmer-dambulla@localhost`, and delivers its messages. This matches the lecture's
-  platform services (slide 77): naming, location and communication.
+  name such as `farmer-dambulla@localhost`, and delivers its messages. These are the
+  platform services: naming, location and communication.
 - Our program starts the server automatically (`spade run --memory`). That's in `simulation.py`,
   function `ensure_server`.
 - Each of our agents has **one cyclic behaviour** (`Inbox` in `agents/base.py`): wait for a message,
-  then act on it. That keeps agents small, as in the lecture (agents consume few resources).
+  then act on it. That keeps agents small (agents consume few resources).
 
 ### 2.2 FIPA-ACL messages
 Every message has:
@@ -49,8 +49,8 @@ They are all created in one place: `FruitAgent.send_acl()` in `agents/base.py`.
 ### 2.3 Message Space
 Every message sent goes through `send_acl`, which records it in the **Message Space**
 (`message_space.py`). The record has the day, the phase, sender, receiver, performative, protocol,
-communication mode and content. These are the lecture's (i) message, (ii) to whom, (iii) when and
-(iv) in which way (slide 120). This is what you see printed during a demo.
+communication mode and content. These are the (i) message, (ii) to whom, (iii) when and
+(iv) in which way. This is what you see printed during a demo.
 
 ### 2.4 Ontology
 - **Common ontology** (`ontology.py`), known by everyone:
@@ -64,18 +64,18 @@ communication mode and content. These are the lecture's (i) message, (ii) to who
 - The diagram is `docs/figures/ontology.png`.
 
 ### 2.5 Architecture
-This is the **Request / Resource / Message agent** architecture (slide 108):
+This is the **Request / Resource / Message agent** architecture:
 - Request agents (supermarkets) and resource agents (farmers, lorries) communicate **directly**
   (peer-to-peer).
 - The message agent (Coordinator) is in the middle for the jobs only it should do: registration,
   the DF, the blackboard, quotas and rules.
-- Decentralised trading plus central oversight makes it **hybrid** (slide 133).
+- Decentralised trading plus central oversight makes it **hybrid**.
 
 ---
 
 ## 3. The agents
 
-| Agent | File | Lecture type | Knows (personal ontology) | Does |
+| Agent | File | Agent type | Knows (personal ontology) | Does |
 |---|---|---|---|---|
 | **Farmer** ×5 | `agents/farmer.py` | Resource agent, **utility-based** | crops, capacity, stock batches (kg + age), asking price, blacklist | harvests, answers `cfp`s, negotiates, sells to the best price first, hires lorries, adapts its price |
 | **Supermarket** ×4 | `agents/supermarket.py` | Request agent, **goal-based** | daily demand, stock, target stock, target/max price, trust in each farmer | sells to customers, posts needs, runs Contract-Net as manager, negotiates, learns trust |
@@ -86,7 +86,7 @@ This is the **Request / Resource / Message agent** architecture (slide 108):
 | Trader-Pettah | `agents/rogue.py` | — | — | hoards mango (governance demo) |
 | Unknown-Buyer | `agents/rogue.py` | — | — | has no token (authentication demo) |
 
-**Why these agent types (slides 69–74):**
+**Why these agent types:**
 - **Simple reflex (Environment):** just if-then rules.
 - **Model-based (Lorry):** keeps a model of the world (fuel price, distances) and uses it to price a
   trip.
@@ -118,7 +118,7 @@ mango).
 
 ## 5. How each MAS feature arises
 
-### Communication (slides 83–88, 120–121)
+### Communication
 - **Speech acts:** 10 performatives, each with a meaning.
 - **Peer-to-peer:** a supermarket and a farmer bargaining.
 - **Broadcasting:** the Environment sends phases and news to everyone at once (`=>> ALL(n)`).
@@ -126,18 +126,18 @@ mango).
   and `query-ref` it to read (market prices, fuel price).
 - **Code:** `base.py` (`send_acl`, `post_blackboard`, `read_blackboard`, `df_search`).
 
-### Coordination by contracting: Contract-Net (slide 130)
+### Coordination by contracting: Contract-Net
 - The supermarket is the **manager**: `cfp` → farmers' `propose`/`refuse` → `accept-proposal` /
   `reject-proposal` → the contractor's `inform`/`failure`.
 - The farmer, as contractor, **sub-contracts** transport by running a second Contract-Net with the
   lorries.
-- **Trust** (slide 130, "Trust can be an issue"): if a farmer confirms less than it promised, the
+- **Trust**: if a farmer confirms less than it promised, the
   supermarket's trust in it falls (−0.3 × shortfall). Each delivery raises it (+0.02). Low trust
   makes that farmer's bids look up to 25% more expensive.
 - **Code:** `supermarket.py` (`call_for_proposals`, `award_contracts`), `farmer.py` (`on_cfp`,
   `allocate_orders`, `choose_transport`), `transporter.py`.
 
-### Negotiation: constraint relaxation (slide 131)
+### Negotiation: constraint relaxation
 Up to 3 rounds. In each round, both sides move:
 - **Supermarket:** offers from its target price towards its maximum price (target × 1.12), a third
   of the way each round.
@@ -149,7 +149,7 @@ Up to 3 rounds. In each round, both sides move:
 - **Code:** `supermarket.py` (`offer`, `start_negotiation`, `on_negotiation`), `farmer.py`
   (`on_counter_offer`, `reservation_price`).
 
-### Organisational coordination (slides 126–129)
+### Organisational coordination
 - The Coordinator is above the farmers in a hierarchy and tells them what to harvest.
 - It uses the needs and stock posted on the blackboard. Fruits with fewer growers are planned
   first, and each fruit is split between its growers in proportion to their spare capacity.
@@ -157,7 +157,7 @@ Up to 3 rounds. In each round, both sides move:
   mango glut and no bananas.
 - **Code:** `coordinator.py` (`send_harvest_quotas`), `farmer.py` (`harvest`).
 
-### Butterfly effect (slides 14, 132)
+### Butterfly effect
 Why can 18 kg less fruit change Jaffna's deliveries?
 1. Embilipitiya has less to sell, so one buyer's order is cut, and that buyer's **trust** in
    Embilipitiya drops.
@@ -171,26 +171,26 @@ Why can 18 kg less fruit change Jaffna's deliveries?
 **Code:** nothing special. It comes from the normal rules. The scenario only compares two runs
 (`scenarios.py`, `butterfly`).
 
-### Emergent properties (slides 14, 20)
+### Emergent properties
 - **Market price:** the Coordinator only *averages* the prices other agents agreed. No agent
   chooses it.
 - **Supplier network:** no agent plans who buys from whom; it comes from price, distance and trust.
 
-### Self-organisation, resilience, robustness (slides 12, 15, 100–102)
+### Self-organisation, resilience, robustness
 - **A lorry stops** (agent killed). It is still in the DF, so it receives `cfp`s, but it never bids,
   so farmers pick other lorries automatically.
 - **A farmer leaves** (deregisters). It disappears from DF searches and from the Coordinator's
   quota plan, and the other farmers' quotas grow.
 - No central part has to "repair" anything: complex, not complicated.
 
-### Extensibility and authentication (slides 102, 108–110)
+### Extensibility and authentication
 - A new supermarket is simply started while the system runs. It registers with its token, gets
   `agree`, searches the DF and starts trading.
 - An agent without the token gets `refuse`. Because it is not in the DF as a buyer, farmers refuse
   its `cfp`s.
 - **Code:** `coordinator.py` (`on_register`), `farmer.py` (`on_cfp` checks the DF list of buyers).
 
-### Message agent control: suspending an unethical agent (slides 108–110)
+### Message agent control: suspending an unethical agent
 - Farmers send a **deal report** for every sale. At day-end the Coordinator adds up each buyer's
   kg per fruit.
 - More than 600 kg → first a **warning**; a second time → **suspended**: removed from the DF and a
@@ -238,7 +238,7 @@ fruitnet/
 ## 8. Likely viva questions
 
 **Why SPADE?**
-It is one of the frameworks in the lecture list, it is Python, and its messages carry FIPA-ACL
+It is a well-known agent framework, it is Python, and its messages carry FIPA-ACL
 performatives (speech acts). The XMPP server gives naming, location and communication, which are
 platform services.
 
@@ -247,10 +247,9 @@ The DF, blackboard, Contract-Net, negotiation, registration/authentication and t
 SPADE only gives agents, behaviours and messaging.
 
 **Which architecture?**
-Request/Resource/Message agents (slide 108). Supermarkets are request agents, farmers and lorries
+Request/Resource/Message agents. Supermarkets are request agents, farmers and lorries
 are resource agents, and the Coordinator is the message agent. Request and resource agents talk
-directly; the Coordinator handles registration, DF, blackboard, quotas and rules. It is hybrid
-(slide 133).
+directly; the Coordinator handles registration, DF, blackboard, quotas and rules. It is hybrid.
 
 **Where is the ontology?**
 The common ontology is in `ontology.py`. Personal ontologies are inside each agent. See the diagram
@@ -283,10 +282,10 @@ the most expensive, so the Contract-Net never selects it.
 
 **Is this a mobile agent system?**
 No. Our agents stay on their platform and communicate by messages. Mobile agents move their code
-and state to other hosts to use resources there (slides 161–169).
+and state to other hosts to use resources there.
 
 **Cooperative or self-interested MAS?**
-Both (slide 96). Farmers and supermarkets are self-interested: they compete on price. The
+Both. Farmers and supermarkets are self-interested: they compete on price. The
 Coordinator works for the common goal (no waste, no shortage).
 
 ---

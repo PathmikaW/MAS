@@ -1,5 +1,5 @@
 """Agents that misbehave, used to show the control duties of the Coordinator
-(message agent, slides 108-110).
+(message agent).
 
 * HoardingTrader - a registered wholesale trader that buys far more mango than
   it needs, to create a shortage and resell later at a higher price

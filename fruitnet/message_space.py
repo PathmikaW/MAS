@@ -1,9 +1,7 @@
-"""Message Space (lecture slide 108).
-
-"We can build a message space to display all message passing."
+"""Message Space: displays all message passing between the agents.
 
 Every ACL message sent by any agent is recorded here with the four things
-that matter in communication (slide 120): (i) the message, (ii) to whom,
+that matter in communication: (i) the message, (ii) to whom,
 (iii) at what time, (iv) in which way (performative + protocol).
 """
 

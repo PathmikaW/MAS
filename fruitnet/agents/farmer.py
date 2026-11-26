@@ -1,9 +1,9 @@
-"""Farmer agent: a RESOURCE agent (slide 108) and a UTILITY-BASED agent (slide 74).
+"""Farmer agent: a RESOURCE agent and a UTILITY-BASED agent.
 
-The farmer is self-interested (SMAS, slide 96): it wants the best price, but it
+The farmer is self-interested (SMAS): it wants the best price, but it
 also weighs how close its fruit is to spoiling. When fruit is about to spoil, a
 lower price is still "worth" more than throwing the fruit away, so it relaxes
-its constraints faster during negotiation (slide 131).
+its constraints faster during negotiation.
 
 Personal ontology: crops, capacity, stock batches, asking prices, blacklist.
 """
@@ -126,7 +126,7 @@ class Farmer(FruitAgent):
             "price": self.quote(fruit, content["deliver_to"])}, conversation)
 
     async def on_counter_offer(self, sender, content, conversation):
-        """Negotiation by constraint relaxation (slide 131): each round the farmer
+        """Negotiation by constraint relaxation: each round the farmer
         lowers its price a step towards its reservation price."""
         fruit, offer, rnd = content["fruit"], content["price"], content["round"]
         start = self.quote(fruit, content["deliver_to"])
@@ -167,7 +167,7 @@ class Farmer(FruitAgent):
                                 {"buyer": order["buyer"], "seller": self.label, "fruit": fruit,
                                  "kg": got, "price": order["price"]})
             self.ctx.rec.trade(self.day, self.label, order["buyer"], fruit, got, order["price"])
-            # The farmer is now a contractor and sub-contracts the transport (slide 130)
+            # The farmer is now a contractor and sub-contracts the transport
             order_id = f"{order['conversation']}-{self.label}"
             self.shipments[order_id] = {"buyer": order["buyer"], "fruit": fruit, "kg": got,
                                         "price": order["price"], "to": order["deliver_to"]}

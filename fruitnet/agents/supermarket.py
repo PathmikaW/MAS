@@ -1,14 +1,14 @@
-"""Supermarket agent: a REQUEST agent (slide 108) and a GOAL-BASED agent (slide 73).
+"""Supermarket agent: a REQUEST agent and a GOAL-BASED agent.
 
 Goal: always keep enough of every fruit on the shelves for its customers,
 while staying within its budget.
 
-Coordination by contracting (slide 130): the supermarket is the MANAGER of a
+Coordination by contracting: the supermarket is the MANAGER of a
 Contract-Net. It advertises the job (cfp), farmers bid (propose), and it
 selects contractors with accept-proposal. When a bid is above its budget it
-NEGOTIATES (slide 131) and relaxes its own constraint step by step.
+NEGOTIATES and relaxes its own constraint step by step.
 
-It also LEARNS which suppliers it can trust ("Trust can be an issue", slide 130).
+It also LEARNS which suppliers it can trust, because a contractor may not deliver.
 Personal ontology: demand, stock, budget prices, trust in each farmer.
 """
 

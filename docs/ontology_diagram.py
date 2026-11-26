@@ -1,4 +1,4 @@
-"""Draw the FruitNet LK ontology (lecture slides 111-112): nodes are entities
+"""Draw the FruitNet LK ontology: nodes are entities
 with their attributes, links are relations.
 
     .venv/bin/python docs/ontology_diagram.py   ->  docs/figures/ontology.png

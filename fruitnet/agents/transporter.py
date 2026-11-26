@@ -1,9 +1,9 @@
 """Transporter (lorry) agent: a RESOURCE agent offering transport, and a
-MODEL-BASED agent (slide 72): it keeps track of the world (current fuel price,
+MODEL-BASED agent: it keeps track of the world (current fuel price,
 distances on the road network) before deciding on a price.
 
 Lorries are sub-contractors: a farmer who won a contract sub-contracts the
-delivery through a second Contract-Net (slide 130).
+delivery through a second Contract-Net.
 """
 
 import math

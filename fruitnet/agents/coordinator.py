@@ -1,12 +1,12 @@
 """Coordinator agent = the Message Agent of the Request/Resource/Message
-architecture (lecture slides 108-110).
+architecture.
 
-Duties taken from the lecture:
+Duties of the Coordinator:
   * initialise agents, manage profiles      -> registration + Directory Facilitator (DF)
   * authenticate a request agent to join    -> registration token check
   * suspend / terminate unethical agents    -> anti-hoarding rule
   * owns the common ontology                -> blackboard with market prices, fuel price
-  * organisational (hierarchical) coordination (slide 129)
+  * organisational (hierarchical) coordination
                                             -> daily harvest quotas for farmers
 The market price on the blackboard is NOT decided by the Coordinator. It only
 publishes the average of the prices that buyers and farmers agreed on, so the
@@ -33,7 +33,7 @@ class Coordinator(FruitAgent):
         self.deals_today = []
         self.needs = {}            # posted by supermarkets on the blackboard
         self.farm_stock = {}       # posted by farmers on the blackboard
-        # Blackboard: shared, readable by every agent (slide 121)
+        # Blackboard: shared, readable by every agent
         self.blackboard = {
             "market_price": {f: v["base_price"] + 15 for f, v in FRUITS.items()},
             "fuel_price": INITIAL_FUEL_PRICE,
@@ -89,9 +89,9 @@ class Coordinator(FruitAgent):
             self.deals_today, self.needs, self.farm_stock = [], {}, {}
 
     async def send_harvest_quotas(self):
-        """Organisational coordination (slide 129): tell each farmer how much of each
+        """Organisational coordination: tell each farmer how much of each
         fruit to bring, so that all fruits are available and nothing is wasted
-        (the 'morning party' example, slide 126)."""
+        (the 'morning party' example)."""
         farmers = {n: p for n, p in self.df.items() if p["role"] == "farmer"}
         need = defaultdict(float)
         for needs in self.needs.values():

@@ -213,7 +213,7 @@ else was changed. The message agent **authenticates** who may join."
 **What you see:** Trader-Pettah joins on Day 3. The Coordinator WARNS it on Day 3 (833 kg of mango
 against a 600 kg limit), then SUSPENDS it on Day 4 and broadcasts a blacklist to the farmers.
 
-**Say:** "This is the message agent's duty from the lecture: suspend or terminate unethical agents."
+**Say:** "One duty of the message agent is to suspend or terminate unethical agents."
 
 **Charts:** `mango_shortage.png` and `mango_price.png`.
 

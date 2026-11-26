@@ -1,10 +1,10 @@
-"""Common ontology of FruitNet LK (lecture slides 111-113).
+"""Common ontology of FruitNet LK.
 
 The common ontology holds the knowledge shared by ALL agents: fruit types,
 locations, distances, the transport cost model and the market rules.
 Each agent keeps its own *personal ontology* (stock, budget, prices ...)
 inside the agent itself. Agents are kept small and separate from the
-ontology so that they run with fewer resources (slide 113).
+ontology so that they run with fewer resources.
 """
 
 import math
@@ -77,8 +77,8 @@ PROTOCOL_NEWS = "news"                    # weather / fuel broadcasts
 PROTOCOL_REQUEST = "fipa-request"         # registration, quotas
 PROTOCOL_DF = "df-search"                 # yellow pages lookup
 PROTOCOL_BLACKBOARD = "blackboard"        # post to / read from blackboard
-PROTOCOL_CNP = "fipa-contract-net"        # contracting (slide 130)
-PROTOCOL_NEGOTIATION = "negotiation"      # constraint relaxation (slide 131)
+PROTOCOL_CNP = "fipa-contract-net"        # contracting
+PROTOCOL_NEGOTIATION = "negotiation"      # constraint relaxation
 PROTOCOL_TRANSPORT = "transport-contract-net"  # sub-contracting transport
 PROTOCOL_DELIVERY = "delivery"
 PROTOCOL_DEAL_REPORT = "deal-report"
