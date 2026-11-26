@@ -23,8 +23,9 @@ python3.11 -m venv .venv
 .venv/bin/python -m fruitnet all
 ```
 
-**If a run ever fails with a port / connection error**, an old SPADE server is still running.
-Stop it and run again:
+Each run starts its own SPADE server on free ports and stops it when it finishes, so an old
+server left over from an earlier run cannot block it. **If a run ever stops with "could not
+connect to the SPADE server"**, close any other FruitNet runs, clean up old servers and run again:
 
 ```bash
 pkill -f "spade.cli run"
