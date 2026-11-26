@@ -61,5 +61,10 @@ fruitnet/
   simulation.py        the world (who is where), runs one simulation, starts the SPADE server
   scenarios.py         the seven demonstrations
   charts.py            evidence charts (matplotlib)
-docs/                  assignment document
+docs/
+  FruitNet_LK_Assignment.md/.docx   assignment document (submission)
+  Viva_Run_Guide.md                 commands and talking points for every scenario
+  FruitNet_LK_Explained.md          how the system works, feature by feature, with viva Q&A
+  ontology_diagram.py               draws docs/figures/ontology.png
+  build_docx.py                     rebuilds the .docx from the .md
 ```
