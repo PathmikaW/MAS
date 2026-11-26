@@ -7,6 +7,7 @@ name (JID), a location on the network and the communication service.
 import asyncio
 import atexit
 import logging
+import os
 import socket
 import subprocess
 import sys
@@ -96,7 +97,11 @@ class SimContext:
 
     async def start_agent(self, agent):
         self.agents[agent.label] = agent
-        await agent.start(auto_register=True)
+        try:
+            await asyncio.wait_for(agent.start(auto_register=True), timeout=20)
+        except asyncio.TimeoutError:
+            raise SystemExit(f"\n{agent.label} could not connect to the SPADE server. "
+                             "Close other FruitNet runs and try again.")
 
     async def before_day(self, day):
         for action in self.actions.get(day, []):
@@ -161,25 +166,43 @@ async def run_simulation(label="run", days=10, seed=7, coordination=True, events
 
 
 # ---------------------------------------------------------------- platform server
-def _port_open(port=5222):
+PORT_ENV = "FRUITNET_XMPP_PORT"   # shared with scenario processes started by the menu
+
+
+def _port_open(port):
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.settimeout(0.5)
         return s.connect_ex(("127.0.0.1", port)) == 0
 
 
+def _free_port():
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
 def ensure_server():
-    """Start the SPADE XMPP server (agent platform) if it is not running."""
-    if _port_open():
+    """Start a private SPADE XMPP server (the agent platform) on free ports.
+
+    A server started by this program (e.g. by the menu) is reused through the
+    FRUITNET_XMPP_PORT variable. Any other server, such as one left behind by
+    an earlier run, is never reused, so it cannot block the agents."""
+    port = int(os.environ.get(PORT_ENV, 0))
+    if port and _port_open(port):
         return None
-    print(f"{DIM}Starting SPADE XMPP server (agent platform) on localhost:5222 ...{RESET}")
-    proc = subprocess.Popen([sys.executable, "-m", "spade.cli", "run", "--memory"],
+    port, server_port = _free_port(), _free_port()
+    print(f"{DIM}Starting SPADE XMPP server (agent platform) on localhost:{port} ...{RESET}")
+    proc = subprocess.Popen([sys.executable, "-m", "spade.cli", "run", "--memory",
+                             "--client_port", str(port), "--server_port", str(server_port)],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     atexit.register(proc.terminate)
     for _ in range(60):
-        if _port_open():
+        if _port_open(port):
             time.sleep(0.5)
+            os.environ[PORT_ENV] = str(port)
             return proc
         time.sleep(0.25)
+    proc.terminate()
     raise RuntimeError("SPADE server did not start")
 
 

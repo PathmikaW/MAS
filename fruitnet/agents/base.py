@@ -9,6 +9,7 @@ Agent characteristics visible here:
 """
 
 import json
+import os
 import random
 import zlib
 
@@ -33,7 +34,8 @@ class FruitAgent(Agent):
     registers = True  # does this agent register with the Coordinator (DF)?
 
     def __init__(self, name: str, location: str, ctx):
-        super().__init__(jid_of(name), PASSWORD)
+        super().__init__(jid_of(name), PASSWORD,
+                         port=int(os.environ.get("FRUITNET_XMPP_PORT", 5222)))
         self.label = name
         self.location = location
         self.ctx = ctx
